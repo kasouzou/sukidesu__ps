@@ -1,0 +1,53 @@
+#!/bin/bash
+
+talk() {
+  local msg="$1"
+  for (( i=0; i<${#msg}; i++ )); do
+    printf "${msg:$i:1}"
+    sleep 0.1
+  done
+}
+
+think() {
+  local spin='/-\|'
+  echo -n " "
+  sleep 0.1
+  for i in {1..20}; do
+    printf "\r${spin:i%4:1} "
+    sleep 0.08
+  done
+  printf "\r  \r"
+}
+
+case "$1" in
+  -f|--force)
+    talk "そんなに真っ直ぐ言われると、びっくりしちゃうじゃん…"
+    sleep 0.5
+    echo ""
+    think
+    talk "…でも、そのくらい本気なのは、嬉しいな。"
+    sleep 0.3
+    talk "うん、よろしくね！"
+    sleep 0.3
+    echo ""
+    exit 0
+    ;;
+
+  *)
+    think
+    sleep 0.2
+    talk "…まずは、"
+    sleep 0.5
+    talk "ありがとう。"
+    sleep 0.5
+    echo ""
+    think
+    talk "実はね…私も、ずっと同じ気持ちだったんだよ。"
+    sleep 0.5
+    echo ""
+    talk "これから、どうぞよろしくね！"
+    sleep 0.3
+    echo ""
+    exit 0
+    ;;
+esac
